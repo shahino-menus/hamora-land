@@ -17,7 +17,9 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
 a{color:inherit;text-decoration:none}
 .wrap{max-width:980px;margin:0 auto;padding:0 14px 90px}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 4px 8px}
-.logo{width:min(280px,72vw);height:auto;object-fit:contain;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.logo{width:min(210px,56vw);height:min(210px,56vw);border-radius:50%;object-fit:cover;display:block;border:5px solid #f5c518;box-shadow:0 0 0 7px rgba(245,197,24,.18),0 16px 30px rgba(0,0,0,.45)}
+.rest-name{font-size:36px;font-weight:900;color:#fdf6d8;margin-top:16px;letter-spacing:.5px}
+.rest-en{font-size:15px;font-weight:800;color:#b8d2ea;letter-spacing:4px;margin-top:2px;direction:ltr}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .branch{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:21px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
 .branch::before,.branch::after{content:"";width:34px;height:2px;background:linear-gradient(90deg,transparent,var(--red));border-radius:2px}
@@ -119,6 +121,8 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
   <header class="hero">
     <h1 class="sr-only">هامورا لاند — مطعم بحري</h1>
     <img class="logo" src="assets/logo.png?v=2" alt="شعار هامورا لاند">
+    <div class="rest-name">هامورا لاند</div>
+    <div class="rest-en">HAMORA LAND</div>
     <div class="branch">مطعم بحري</div>
     <div class="slogan">أسماك طازجة · مأكولات بحرية</div>
     <div class="chips">
