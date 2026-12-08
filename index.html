@@ -4,83 +4,194 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>هامورا لاند | HAMORA LAND — مطعم بحري</title>
-<meta name="description" content="منيو مطعم هامورا لاند الإيطالي — مطعم بحري. أسماك طازجة، أطباق رئيسية، طواجن، سلطات ومشروبات. اطلب عبر واتساب 0554800028">
-<meta name="theme-color" content="#1e4f8a">
+<meta name="description" content="منيو مطعم هامورا لاند — مطعم بحري. أسماك طازجة، أطباق رئيسية، طواجن، سلطات ومشروبات. اطلب عبر واتساب 0554800028">
+<meta name="theme-color" content="#0e2b4c">
 <link rel="manifest" href="manifest.json?v=3">
 <link rel="icon" href="assets/icon-512.png?v=3">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
 <style>
-:root{--navy:#1e4f8a;--navy2:#2a64a8;--navy3:#0e2b4c;--gold:#f5c518;--gold2:#fdf6d8;--orange:#c1272d;--red:#c1272d;--cream:#eaf3fb;--muted:#b8d2ea;--card:rgba(255,255,255,.08);--line:rgba(217,201,163,.45)}
+:root{--navy:#1e4f8a;--navy2:#2a64a8;--navy3:#0e2b4c;--navy4:#0a1f3a;--gold:#f5c518;--gold2:#fdf6d8;--red:#c1272d;--cream:#fdfdf8;--muted:#b8d2ea;--ink:#0e2b4c;--inkmuted:#5a6b7d;--line:rgba(245,197,24,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--navy2),var(--navy) 30%,var(--navy3));color:var(--cream);min-height:100vh;padding-bottom:74px}
+html,body{overflow-x:hidden!important;max-width:100%!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--navy3);color:var(--cream);min-height:100vh;padding-bottom:92px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:0 14px 90px}
-.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 4px 8px}
-.logo{width:min(210px,56vw);height:min(210px,56vw);border-radius:50%;object-fit:cover;display:block;border:5px solid #f5c518;box-shadow:0 0 0 7px rgba(245,197,24,.18),0 16px 30px rgba(0,0,0,.45)}
-.rest-name{font-size:36px;font-weight:900;color:#fdf6d8;margin-top:16px;letter-spacing:.5px}
-.rest-en{font-size:15px;font-weight:800;color:#b8d2ea;letter-spacing:4px;margin-top:2px;direction:ltr}
+img{max-width:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.branch{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:21px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
-.branch::before,.branch::after{content:"";width:34px;height:2px;background:linear-gradient(90deg,transparent,var(--red));border-radius:2px}
-.branch::after{background:linear-gradient(90deg,var(--red),transparent)}
-.slogan{font-size:14.5px;color:var(--muted);margin:7px 0 10px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:10px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--cream);background:rgba(0,0,0,.18)}
-.cta{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
-.btn{border:none;cursor:pointer;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;font-family:inherit}
+
+/* ---- fixed header: transparent over hero, solid navy on scroll ---- */
+.site-header{position:fixed;top:0;right:0;left:0;z-index:80;transition:background .25s,box-shadow .25s,border-color .25s;border-bottom:1px solid transparent}
+.site-header.scrolled{background:rgba(14,43,76,.97);box-shadow:0 6px 20px rgba(0,0,0,.35);border-bottom-color:rgba(245,197,24,.35)}
+.header-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;display:block}
+.brand b{color:#fff;font-size:19px;line-height:1.2;display:block}
+.brand small{display:block;color:var(--gold);font-size:10.5px;letter-spacing:3px;direction:ltr;text-align:right}
+.main-nav{display:flex;gap:22px;align-items:center}
+.main-nav a{color:#dbe7f5;font-weight:700;font-size:15px;padding:6px 2px;border-bottom:2px solid transparent}
+.main-nav a:hover{color:#fff}
+.main-nav a.active{color:#fff;border-bottom-color:var(--gold)}
+.menu-toggle{display:none;background:none;border:1.5px solid var(--gold);color:var(--gold2);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer;font-family:inherit}
+.mobile-nav{position:fixed;inset:0;z-index:85;background:rgba(10,31,58,.98);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:#fff;font-size:24px;font-weight:800}
+.mobile-nav a:hover{color:var(--gold)}
+.mobile-nav .mn-close{position:absolute;top:18px;inset-inline-start:18px;background:none;border:1.5px solid var(--gold);color:var(--gold2);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer;font-family:inherit}
+@media(max-width:760px){.main-nav{display:none}.menu-toggle{display:block}}
+
+/* ---- hero: full viewport, underwater navy gradient ---- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:118px 16px 96px;overflow:hidden;background:radial-gradient(900px 520px at 50% -10%,rgba(42,100,168,.85),transparent 62%),radial-gradient(700px 420px at 85% 108%,rgba(245,197,24,.16),transparent 60%),radial-gradient(600px 380px at 8% 90%,rgba(193,39,45,.14),transparent 60%),linear-gradient(180deg,#081a30 0%,#0e2b4c 45%,#123a63 78%,#0e2b4c 100%)}
+.hero-wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(760px,128vw);opacity:.07;pointer-events:none;border-radius:50%}
+.hero-logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 0 0 6px rgba(245,197,24,.18),0 14px 28px rgba(0,0,0,.45);position:relative}
+.hero-badge{display:inline-block;border:1px solid rgba(245,197,24,.6);color:var(--gold2);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;background:rgba(0,0,0,.28);margin-top:20px;position:relative}
+.hero h1{font-size:clamp(38px,9vw,64px);font-weight:900;color:#fff;line-height:1.3;margin-top:16px;position:relative}
+.hero h1 span{color:var(--gold)}
+.hero-sub{font-size:16.5px;color:#dbe7f5;margin-top:12px;line-height:1.9;max-width:560px;position:relative}
+.hero-actions{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:26px;position:relative}
+.hero-link{color:var(--gold2);font-weight:800;font-size:16px;border-bottom:2px solid var(--gold);padding-bottom:3px}
+.hero-phone{margin-top:18px;font-size:14px;color:var(--muted);position:relative}
+.hero-phone a{color:var(--gold2);font-weight:800;direction:ltr}
+.hero-waves{position:absolute;bottom:-1px;left:0;width:100%;height:44px;display:block}
+
+/* ---- buttons: rectangular, slightly rounded ---- */
+.btn{border:none;cursor:pointer;border-radius:10px;padding:13px 26px;font-size:15.5px;font-weight:800;font-family:inherit;display:inline-block}
 .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0e2b4c}
 .btn-ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold2)}
-.food{grid-column:1/-1;width:100%;height:auto;border-radius:16px;border:2px solid var(--line);display:block}
-.searchbar{position:sticky;top:0;z-index:30;background:rgba(14,43,76,.96);padding:10px 0 8px;margin-top:10px}
-.searchbar input{width:100%;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:#123;font-size:15px;font-family:inherit;outline:none}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+
+/* ---- menu preview: white section, gold cards carousel ---- */
+.preview{background:#fff;color:var(--ink);padding:46px 0 42px}
+.sec-head{text-align:center;margin-bottom:20px}
+.sec-head h2{font-size:27px;font-weight:900;color:var(--ink)}
+.sec-head h2::after{content:"";display:block;width:64px;height:3px;background:var(--gold);border-radius:2px;margin:10px auto 0}
+.sec-head p{color:var(--inkmuted);font-size:14.5px;margin-top:10px}
+.preview-track{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.pv-card{flex:0 0 218px;scroll-snap-align:start;background:linear-gradient(160deg,#fdf6d8,#f5c518);border-radius:16px;padding:18px 16px;min-height:158px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 18px rgba(14,43,76,.16);border:1px solid #e8c90f}
+.pv-card .pv-ico{font-size:30px;line-height:1}
+.pv-card h3{color:#0e2b4c;font-size:17px;margin-top:8px}
+.pv-card .pv-cat{color:#6b5d10;font-size:12.5px;font-weight:700;margin-top:2px}
+.pv-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.pv-price{font-weight:900;color:#0e2b4c;font-size:16.5px}
+.pv-add{width:38px;height:38px;border-radius:50%;border:none;background:#0e2b4c;color:#f5c518;font-size:22px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+.pv-more{text-align:center;margin-top:10px}
+
+/* ---- full menu: light section, compact rows ---- */
+.menu-sec{background:#fffdf4;color:var(--ink);padding:40px 0 44px}
+.searchbar{position:sticky;top:60px;z-index:30;background:rgba(255,253,244,.97);padding:10px 0 8px}
+.searchbar input{width:100%;padding:12px 16px;border-radius:999px;border:1.5px solid #d8cfae;background:#fff;color:#123;font-size:15px;font-family:inherit;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;flex-wrap:wrap;justify-content:center}
 .cats::-webkit-scrollbar{display:none}
-.catbtn{flex:0 0 auto;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.catbtn{flex:0 0 auto;border:1.5px solid #d8cfae;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .catbtn.active{background:var(--gold);color:#0e2b4c;border-color:var(--gold)}
-section{margin-top:26px;scroll-margin-top:130px}
+section.menu-cat,#menu section{margin-top:26px;scroll-margin-top:140px}
 .sec-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.sec-title h2{font-size:21px;color:var(--gold2);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:999px;padding:6px 18px;white-space:nowrap}
+.sec-title h2{font-size:20px;color:var(--ink);background:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:6px 18px;white-space:nowrap}
 .sec-title .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
-.sec-note{color:var(--muted);font-size:13px;margin-bottom:10px}
+.sec-note{color:var(--inkmuted);font-size:13px;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.card{background:#fff;border:1.5px solid #e8ddb0;border-radius:16px;padding:13px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(14,43,76,.08)}
 .card-text{flex:1;min-width:0}
-.card-imgwrap{width:78px;height:78px;flex:0 0 auto;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;position:relative}
+.card-imgwrap{width:78px;height:78px;flex:0 0 auto;border-radius:14px;border:1.5px solid #e8ddb0;background:#0e2b4c;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;position:relative}
 .card-imgwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.admin-imgprev{width:92px;height:92px;border-radius:14px;border:1.5px solid var(--line);object-fit:cover;display:none;background:rgba(0,0,0,.2)}
-.admin-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line);vertical-align:middle;margin-inline-end:8px}
-.card h3{font-size:16px;color:#fff}
-.card p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+.card h3{font-size:16px;color:#0e2b4c}
+.card p{font-size:12.5px;color:var(--inkmuted);line-height:1.6;margin-top:3px}
 .card-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:112px}
 .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
-.pill-price{background:var(--orange);color:#fff}
-.pill-cal{border:1px solid var(--line);color:var(--muted)}
+.pill-price{background:var(--red);color:#fff}
+.pill-cal{border:1px solid #d8cfae;color:var(--inkmuted)}
 .addrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .addbtn{background:linear-gradient(180deg,#d63434,var(--red));color:#fff;border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .qty{display:flex;align-items:center;gap:8px;justify-content:center}
-.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px;cursor:pointer}
-.qty b{min-width:18px;text-align:center}
-.price-line{font-weight:900;color:#fff;font-size:16px;text-align:center}
-.sauce-note{color:var(--muted);font-size:11.5px;text-align:center}
-.allergens{display:flex;flex-wrap:wrap;gap:8px}
-.allergens span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
-footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2}
-footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;display:inline-block}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:#0e2b4c;font-size:18px;cursor:pointer}
+.qty b{min-width:18px;text-align:center;color:#0e2b4c}
+.price-line{font-weight:900;color:#0e2b4c;font-size:16px;text-align:center}
+.sauce-note{color:#8a7a3a;font-size:11.5px;text-align:center}
+.noresult{text-align:center;color:var(--inkmuted);padding:30px 0;display:none}
+.offers-sec{margin:4px 0 8px}
+.offers-grid{display:grid;gap:12px}
+.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:#0e2b4c;border:1px solid rgba(245,197,24,.5);border-radius:18px;padding:10px;align-items:center}
+.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#07182e}
+.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}
+.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}
+.offer-price{font-weight:900;color:#fff;font-size:18px}
+.offer-actions{margin-top:10px}
+@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
+
+/* ---- dark navy watermark band ---- */
+.band{background:#0a1f3a;position:relative;overflow:hidden;text-align:center;padding:52px 16px}
+.band .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(46px,11vw,110px);font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(245,197,24,.16);letter-spacing:4px;white-space:nowrap;direction:ltr}
+.band p{position:relative;color:var(--gold2);font-size:19px;font-weight:800}
+.band small{position:relative;color:var(--muted);font-size:14px;display:block;margin-top:8px}
+
+/* ---- branches (dark navy, contact card only — no invented address) ---- */
+.branches{background:linear-gradient(180deg,#0e2b4c,#0a1f3a);padding:46px 0}
+.branches .sec-head h2{color:#fff}
+.branches .sec-head p{color:var(--muted)}
+.branch-card{max-width:560px;margin:0 auto;background:rgba(255,255,255,.06);border:1.5px solid rgba(245,197,24,.4);border-radius:18px;padding:24px 20px;text-align:center}
+.branch-card h3{color:var(--gold2);font-size:20px;margin-bottom:8px}
+.branch-card p{color:#dbe7f5;line-height:1.9;font-size:14.5px}
+.branch-card .b-phone{font-size:24px;font-weight:900;color:#fff;direction:ltr;display:block;margin:8px 0 4px}
+.branch-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ---- gallery: gradient dish tiles (real dishes, real prices) ---- */
+.gallery{background:#fff;color:var(--ink);padding:46px 0}
+.gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.gal-grid{grid-template-columns:repeat(3,1fr)}}
+.gal-tile{border-radius:16px;padding:16px;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden;background:linear-gradient(150deg,#1e4f8a,#0e2b4c);border:1px solid rgba(245,197,24,.5);background-size:cover;background-position:center}
+.gal-tile:nth-child(3n+2){background:linear-gradient(150deg,#2a64a8,#123a63)}
+.gal-tile:nth-child(3n){background:linear-gradient(150deg,#f5c518,#d9a400);color:#0e2b4c}
+.gal-tile .gal-ico{font-size:28px;line-height:1}
+.gal-tile h3{font-size:16.5px;margin-top:6px}
+.gal-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.gal-price{font-weight:900;font-size:15.5px}
+.gal-add{width:34px;height:34px;border-radius:50%;border:none;background:#0e2b4c;color:#f5c518;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+.gal-tile:nth-child(3n) .gal-add{background:#0e2b4c}
+.gal-note{text-align:center;color:var(--inkmuted);font-size:13px;margin-top:14px;line-height:1.8}
+
+/* ---- about (dark navy) ---- */
+.about{background:linear-gradient(180deg,#0a1f3a,#0e2b4c);padding:50px 0}
+.about .wrap{max-width:720px;text-align:center}
+.about .sec-head h2{color:#fff}
+.about p{color:#dbe7f5;line-height:2.1;font-size:16px}
+.about .about-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.about .about-chips span{border:1px solid rgba(245,197,24,.45);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--gold2);background:rgba(0,0,0,.18)}
+
+/* ---- footer / contact (dark navy) ---- */
+.site-footer{background:#081a30;padding:44px 0 130px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2}
+.site-footer .f-logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 10px;display:block}
+.site-footer .f-name{font-size:22px;font-weight:900;color:var(--gold2)}
+.site-footer .f-en{font-size:12px;letter-spacing:4px;color:var(--muted);direction:ltr}
+.site-footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
+.site-footer nav a{color:#dbe7f5;font-weight:700}
+.site-footer nav a:hover{color:var(--gold)}
+.site-footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;display:inline-block}
+.site-footer .f-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.adminlink{margin-top:12px;background:transparent;border:1px solid rgba(245,197,24,.45);color:var(--muted);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer}
+.version{font-size:12px;color:var(--muted);opacity:.85}
 .wave{display:block;width:100%;height:34px;margin-top:18px}
+
+/* ---- cart bar / bottom actions / appbar (kept) ---- */
 .cartbar{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);width:min(94vw,560px);z-index:50}
 .cartbar button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(180deg,#d63434,var(--red));color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .bottom-actions{position:fixed;bottom:0;inset-inline:0;z-index:55;background:rgba(23,26,11,.97);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center}
 .bottom-actions a{flex:1;max-width:270px;text-align:center;border-radius:999px;padding:12px 10px;font-weight:900;font-size:15px}
 .bottom-wa{background:#0a7a3d;color:#fff}
 .bottom-call{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.appbar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:#0e2b4c;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #f5c518}
+.appbar a,.appbar button{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.appbar .ic{font-size:20px;line-height:1}
+.appbar .on{color:#fdf6d8}
+.bottom-actions{display:none}
+.appbar{display:flex}
+
+/* ---- overlays / sheets (dark, kept) ---- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;display:none;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
-.sheet{background:#12365e;width:min(96vw,620px);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;border:1.5px solid var(--line);border-bottom:none;padding:18px}
+.sheet{background:#12365e;width:min(96vw,620px);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;border:1.5px solid var(--line);border-bottom:none;padding:18px;padding-bottom:110px}
 .sheet h2{color:var(--gold2);font-size:20px;margin-bottom:12px}
-.citem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(245,168,0,.35);font-size:14px}
+.citem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(245,168,0,.35);font-size:14px;color:var(--cream)}
 .citem .sub{color:var(--muted);font-size:12.5px}
 .totals{display:flex;justify-content:space-between;font-size:16px;font-weight:800;color:var(--gold2);padding:12px 0}
 .form{display:grid;gap:10px;margin-top:6px}
@@ -88,7 +199,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .flabel{display:block;font-size:13px;font-weight:800;color:var(--gold2)}
 .delivery-note{background:rgba(245,168,0,.16);border:1px solid var(--line);color:var(--gold2);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;line-height:1.7}
 .radio{display:flex;gap:8px}
-.radio label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-size:14px}
+.radio label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-size:14px;color:var(--cream)}
 .radio input{display:none}
 .radio label.sel{background:var(--gold);color:#0e2b4c;font-weight:800}
 .sauces{display:grid;gap:8px;margin:10px 0}
@@ -96,9 +207,10 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .sauces button.sel{background:var(--gold);color:#0e2b4c}
 .closebtn{background:transparent;border:1.5px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:700}
 .empty{text-align:center;color:var(--muted);padding:22px 0;font-size:14.5px}
-.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#fff;color:#123;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:70;display:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}
-.noresult{text-align:center;color:var(--muted);padding:30px 0;display:none}
-.adminlink{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#fff;color:#123;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:95;display:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#sendOrder{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:96!important;min-height:54px!important}
+
+/* ---- admin (kept, dark sheet) ---- */
 .admin-note{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:12px}
 .admin-grid{display:grid;gap:10px}
 .admin-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px}
@@ -112,53 +224,160 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .admin-check input{width:auto}
 .admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .admin-tools button,.admin-tools label{border:1.5px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
-.version{font-size:12px;color:var(--muted);opacity:.85}
-.offers-sec{margin:14px 0 4px}.offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#07182e}.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}.offer-price{font-weight:900;color:#fff;font-size:18px}.offer-actions{margin-top:10px}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-admin h3{color:var(--gold2);margin:0 0 10px}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
+.admin-imgprev{width:92px;height:92px;border-radius:14px;border:1.5px solid var(--line);object-fit:cover;display:none;background:rgba(0,0,0,.2)}
+.admin-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line);vertical-align:middle;margin-inline-end:8px}
+.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}
+.offer-admin h3{color:var(--gold2);margin:0 0 10px}
+.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}
+.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}
 </style>
-<style>body,button,input,textarea,select,h1,h2,h3,h4,p,a,span,div{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif!important}html,body{overflow-x:hidden!important;max-width:100%!important}body{padding-bottom:92px!important}.cats{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important}.grid{grid-template-columns:1fr!important}.card{display:block!important}.card img,.thumb{width:auto!important;max-width:100%!important;height:auto!important;max-height:320px!important;object-fit:contain!important;display:block!important;margin:0 auto 10px!important}.overlay{z-index:90!important}.sheet{padding-bottom:110px!important}#sendOrder{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:95!important;min-height:54px!important}.appbar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(6,24,46,.97);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(245,197,24,.35)}.appbar a,.appbar button{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.appbar .ic{font-size:20px;line-height:1}.appbar .on{color:#f5c518}</style><style>.appbar{background:#0e2b4c!important;border-top:1px solid #f5c518!important}.appbar .on{color:#fdf6d8!important}.card img,.thumb{max-height:210px!important}</style><style>html,body{background:var(--navy3)!important}</style></head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <h1 class="sr-only">هامورا لاند — مطعم بحري</h1>
-    <img class="logo" src="assets/logo.png?v=3" alt="شعار هامورا لاند">
-    <div class="rest-name">هامورا لاند</div>
-    <div class="rest-en">HAMORA LAND</div>
-    <div class="branch">مطعم بحري</div>
-    <div class="slogan">أسماك طازجة · مأكولات بحرية</div>
-    <div class="chips">
-      <span class="chip">📞 <span dir="ltr">0554 800 028</span></span>
-    </div>
-    <div class="cta">
-      <a class="btn btn-gold" href="https://wa.me/966554800028?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D8%B1%D9%8A%D8%B3%D9%88%D9%84%D8%A7" target="_blank" rel="noopener">اطلب واتساب</a>
-      <a class="btn btn-ghost" href="tel:+966554800028">اتصال بالمطعم</a>
-      <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
-    </div>
-  </header>
+</head>
+<body id="top">
+<h1 class="sr-only">هامورا لاند — مطعم بحري</h1>
 
-  <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
-
-  <div class="searchbar">
-    <input id="search" type="search" placeholder="ابحث عن صنف… مثال: هامور، جمبري، سيباس">
-    <nav class="cats" id="cats"></nav>
+<header class="site-header" id="siteHeader">
+  <div class="header-in">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png?v=3" alt="شعار هامورا لاند">
+      <span><b>هامورا لاند</b><small>HAMORA LAND</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#top" class="active">الرئيسية</a>
+      <a href="#menuSec">القائمة</a>
+      <a href="#about">من نحن</a>
+      <a href="#branches">الفروع</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
   </div>
+</header>
 
-  <main id="menu"></main>
-  <div class="noresult" id="noresult">لا توجد نتائج مطابقة لبحثك — جرّب كلمة أخرى.</div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mn-close" id="mobileNavClose" aria-label="إغلاق">✕</button>
+  <a href="#top">الرئيسية</a>
+  <a href="#menuSec">القائمة</a>
+  <a href="#about">من نحن</a>
+  <a href="#branches">الفروع</a>
+  <a href="#contact">اتصل بنا</a>
+</div>
 
-  <footer>
-    <div>هامورا لاند — مطعم بحري</div>
-    <div>مطعم بحري</div>
+<section class="hero">
+  <img class="hero-wm" src="assets/logo.png?v=3" alt="" aria-hidden="true">
+  <img class="hero-logo" src="assets/logo.png?v=3" alt="شعار هامورا لاند">
+  <span class="hero-badge">مطعم بحري • أسماك طازجة</span>
+  <h1>من أعماق البحر<br><span>إلى مائدتك</span></h1>
+  <p class="hero-sub">هامورا لاند — أسماك طازجة، أطباق بالبخار، طواجن، مشوي ومقلي. اختر من المنيو واطلب عبر واتساب.</p>
+  <div class="hero-actions">
+    <a class="btn btn-gold" href="#menuSec">تفقد القائمة</a>
+    <a class="hero-link" href="#about">من نحن ←</a>
+    <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
+  </div>
+  <div class="hero-phone">للطلب والاستفسار: <a href="tel:+966554800028">0554 800 028</a></div>
+  <svg class="hero-waves" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#f5c518" stroke-width="1.4"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#c1272d" stroke-width="1" opacity=".7"/></svg>
+</section>
+
+<section class="preview" id="preview">
+  <div class="wrap">
+    <div class="sec-head"><h2>قائمة الطعام</h2><p>أطباقنا الأكثر طلبًا — اضغط + للإضافة إلى سلتك مباشرة</p></div>
+    <div class="preview-track">
+      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>صحن الصياد</h3><div class="pv-cat">صحن الصياد</div></div><div class="pv-row"><span class="pv-price">176 ريال</span><button class="pv-add" data-add-dish="صحن الصياد" aria-label="أضف صحن الصياد">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>هامور مقلي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">98 ريال</span><button class="pv-add" data-add-dish="هامور مقلي" aria-label="أضف هامور مقلي">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>جمبري مشوي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">79 ريال</span><button class="pv-add" data-add-dish="جمبري مشوي" aria-label="أضف جمبري مشوي">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦞</div><h3>استاكوزا فرنسية</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">162 ريال</span><button class="pv-add" data-add-dish="استاكوزا فرنسية" aria-label="أضف استاكوزا فرنسية">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍤</div><h3>ديناميت شريمب</h3><div class="pv-cat">أطباق مقلية</div></div><div class="pv-row"><span class="pv-price">54 ريال</span><button class="pv-add" data-add-dish="ديناميت شريمب" aria-label="أضف ديناميت شريمب">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍤</div><h3>جمبري مقلي</h3><div class="pv-cat">أطباق مقلية</div></div><div class="pv-row"><span class="pv-price">69 ريال</span><button class="pv-add" data-add-dish="جمبري مقلي" aria-label="أضف جمبري مقلي">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍲</div><h3>شوربة هامورا</h3><div class="pv-cat">الشوربة</div></div><div class="pv-row"><span class="pv-price">28 ريال</span><button class="pv-add" data-add-dish="شوربة هامورا" aria-label="أضف شوربة هامورا">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍝</div><h3>باستا شريمب</h3><div class="pv-cat">باستا</div></div><div class="pv-row"><span class="pv-price">56 ريال</span><button class="pv-add" data-add-dish="باستا شريمب" aria-label="أضف باستا شريمب">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>سيباس</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">86 ريال</span><button class="pv-add" data-add-dish="سيباس" aria-label="أضف سيباس">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>مكس</h3><div class="pv-cat">مذاق البحر بالبخار</div></div><div class="pv-row"><span class="pv-price">176 ريال</span><button class="pv-add" data-add-dish="مكس" aria-label="أضف مكس">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍲</div><h3>جمبري كريمة</h3><div class="pv-cat">طواجن</div></div><div class="pv-row"><span class="pv-price">69 ريال</span><button class="pv-add" data-add-dish="جمبري كريمة" aria-label="أضف جمبري كريمة">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>سمك فيليه مشوي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">76 ريال</span><button class="pv-add" data-add-dish="سمك فيليه مشوي" aria-label="أضف سمك فيليه مشوي">+</button></div></article>
+    </div>
+    <div class="pv-more"><a class="btn btn-gold" href="#menuSec">شاهد القائمة الكاملة</a></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menuSec">
+  <div class="wrap">
+    <div class="sec-head"><h2>المنيو الكامل</h2><p>ابحث عن صنفك المفضل واطلب عبر واتساب — الأسعار بالريال السعودي</p></div>
+    <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="ابحث عن صنف… مثال: هامور، جمبري، سيباس">
+      <nav class="cats" id="cats"></nav>
+    </div>
+    <main id="menu"></main>
+    <div class="noresult" id="noresult">لا توجد نتائج مطابقة لبحثك — جرّب كلمة أخرى.</div>
+  </div>
+</section>
+
+<section class="band"><div class="wm">HAMORA LAND</div><p>طازج من البحر كل يوم</p><small>مقلي • مشوي • بخار • طواجن — بنكهات هامورا الخاصة</small></section>
+
+<section class="branches" id="branches">
+  <div class="wrap">
+    <div class="sec-head"><h2>الفروع</h2><p>تواصل معنا للطلب أو الاستفسار</p></div>
+    <div class="branch-card">
+      <h3>هامورا لاند — مطعم بحري</h3>
+      <p>للطلبات والتوصيل تواصل معنا مباشرة عبر الاتصال أو واتساب، ورسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب.</p>
+      <span class="b-phone">0554 800 028</span>
+      <div class="branch-btns">
+        <a class="btn btn-gold" href="https://wa.me/966554800028?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%87%D8%A7%D9%85%D9%88%D8%B1%D8%A7%20%D9%84%D8%A7%D9%86%D8%AF" target="_blank" rel="noopener">طلب عبر واتساب</a>
+        <a class="btn btn-ghost" href="tel:+966554800028">اتصال بالمطعم</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><h2>من أطباقنا</h2><p>أصناف من المنيو بأسعارها الحقيقية — اضغط + للإضافة إلى سلتك</p></div>
+    <div class="gal-grid">
+      <article class="gal-tile" data-dish="صحن الصياد (صغير)"><div><div class="gal-ico">🦐</div><h3>صحن الصياد (صغير)</h3></div><div class="gal-row"><span class="gal-price">97 ريال</span><button class="gal-add" data-add-dish="صحن الصياد (صغير)" aria-label="أضف صحن الصياد الصغير">+</button></div></article>
+      <article class="gal-tile" data-dish="هامور مقلي كبير"><div><div class="gal-ico">🐟</div><h3>هامور مقلي كبير</h3></div><div class="gal-row"><span class="gal-price">166 ريال</span><button class="gal-add" data-add-dish="هامور مقلي كبير" aria-label="أضف هامور مقلي كبير">+</button></div></article>
+      <article class="gal-tile" data-dish="كراب فرنسي"><div><div class="gal-ico">🦀</div><h3>كراب فرنسي</h3></div><div class="gal-row"><span class="gal-price">69 ريال</span><button class="gal-add" data-add-dish="كراب فرنسي" aria-label="أضف كراب فرنسي">+</button></div></article>
+      <article class="gal-tile" data-dish="جمبري سوتيه"><div><div class="gal-ico">🍲</div><h3>جمبري سوتيه</h3></div><div class="gal-row"><span class="gal-price">72 ريال</span><button class="gal-add" data-add-dish="جمبري سوتيه" aria-label="أضف جمبري سوتيه">+</button></div></article>
+      <article class="gal-tile" data-dish="سلطة سي فود"><div><div class="gal-ico">🥗</div><h3>سلطة سي فود</h3></div><div class="gal-row"><span class="gal-price">25 ريال</span><button class="gal-add" data-add-dish="سلطة سي فود" aria-label="أضف سلطة سي فود">+</button></div></article>
+      <article class="gal-tile" data-dish="أرز صيادية"><div><div class="gal-ico">🍚</div><h3>أرز صيادية</h3></div><div class="gal-row"><span class="gal-price">12 ريال</span><button class="gal-add" data-add-dish="أرز صيادية" aria-label="أضف أرز صيادية">+</button></div></article>
+      <article class="gal-tile" data-dish="أم علي"><div><div class="gal-ico">🍮</div><h3>أم علي</h3></div><div class="gal-row"><span class="gal-price">15 ريال</span><button class="gal-add" data-add-dish="أم علي" aria-label="أضف أم علي">+</button></div></article>
+      <article class="gal-tile" data-dish="عصير مانجو"><div><div class="gal-ico">🥭</div><h3>عصير مانجو</h3></div><div class="gal-row"><span class="gal-price">12 ريال</span><button class="gal-add" data-add-dish="عصير مانجو" aria-label="أضف عصير مانجو">+</button></div></article>
+      <article class="gal-tile" data-dish="جمبري"><div><div class="gal-ico">🦐</div><h3>جمبري بالبخار</h3></div><div class="gal-row"><span class="gal-price">76 ريال</span><button class="gal-add" data-add-dish="جمبري" aria-label="أضف جمبري بالبخار">+</button></div></article>
+    </div>
+    <p class="gal-note">بطاقات الأصناف أعلاه من منيو هامورا لاند — وعند إضافة صور للأصناف من لوحة التحكم تظهر صورها الحقيقية هنا وفي المنيو.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>من نحن</h2></div>
+    <p>هامورا لاند مطعم بحري يجمع خيرات البحر في مكان واحد: أسماك طازجة تُقدَّم مقلية ومشوية، وأطباق بالبخار بنكهاتها الخاصة، وطواجن بالكريمة والكاري، وسلطات وأرز وباستا. اختر صنفك من المنيو، وحدّد الصوص الذي يعجبك، واطلب عبر واتساب.</p>
+    <div class="about-chips"><span>أسماك طازجة</span><span>مشوي ومقلي</span><span>أطباق بالبخار</span><span>طواجن</span><span>صوصات هامورا</span></div>
+  </div>
+</section>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <img class="f-logo" src="assets/logo.png?v=3" alt="شعار هامورا لاند">
+    <div class="f-name">هامورا لاند</div>
+    <div class="f-en">HAMORA LAND</div>
+    <nav>
+      <a href="#top">الرئيسية</a>
+      <a href="#menuSec">القائمة</a>
+      <a href="#branches">الفروع</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <div class="f-btns">
+      <a class="btn btn-gold" href="https://wa.me/966554800028?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%87%D8%A7%D9%85%D9%88%D8%B1%D8%A7%20%D9%84%D8%A7%D9%86%D8%AF" target="_blank" rel="noopener">طلب عبر واتساب</a>
+      <a class="btn btn-ghost" href="tel:+966554800028">اتصال بالمطعم</a>
+    </div>
     <a class="phone" href="tel:+966554800028">0554 800 028</a>
     <div>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
     <div>مسببات الحساسية: أسماك، قشريات، حبوب، خردل، حليب، بيض، فول صويا</div>
     <div class="version">منيو سريع — هامورا لاند</div>
     <button class="adminlink" id="openAdmin">لوحة التحكم</button>
     <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#f5c518" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#c1272d" stroke-width="1" opacity=".7"/></svg>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <div class="cartbar" id="cartbar" style="display:none"><button id="openCart"></button></div>
-<div class="bottom-actions"><a class="bottom-wa" href="https://wa.me/966554800028?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D8%B1%D9%8A%D8%B3%D9%88%D9%84%D8%A7" target="_blank" rel="noopener">طلب عبر واتساب</a><a class="bottom-call" href="tel:+966554800028">مكالمة هاتفية</a></div>
 
 <div class="overlay" id="sauceOverlay">
   <div class="sheet">
@@ -563,5 +782,49 @@ renderCats();renderOffers();renderMenu();loadOnline();
 
 <script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-hamora-land',ordersKey='shahino-apps-2026-hamora-land-orders',c=false;function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-hamora-land').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('admin-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}}).catch(function(){});function refreshOrders(){fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value);else setNum('admin-oc-num',0)}).catch(function(){setNum('admin-oc-num',0)})}refreshOrders();setInterval(refreshOrders,5000);var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
 <nav class="appbar" style="background:#0e2b4c!important"><a href="#top" class="on"><span class="ic">⌂</span>الرئيسية</a><a href="#menu"><span class="ic">☰</span>المنيو</a><button onclick="document.getElementById('openCart').click()"><span class="ic">🛒</span>السلة</button><a href="https://wa.me/966554800028" target="_blank" rel="noopener"><span class="ic">✆</span>اطلب</a></nav>
+
+<script>
+/* Header solid on scroll, mobile nav, preview/gallery add-to-cart, gallery image sync */
+(function(){
+  var header=document.getElementById("siteHeader");
+  function onScroll(){ if(header) header.classList.toggle("scrolled", window.scrollY>40); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var nav=document.getElementById("mobileNav");
+  var openBtn=document.getElementById("menuToggle");
+  var closeBtn=document.getElementById("mobileNavClose");
+  if(openBtn&&nav) openBtn.addEventListener("click",function(){nav.classList.add("open");});
+  if(closeBtn&&nav) closeBtn.addEventListener("click",function(){nav.classList.remove("open");});
+  if(nav) nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");});});
+  var mainNav=document.getElementById("mainNav");
+  if(mainNav) mainNav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){
+      mainNav.querySelectorAll("a").forEach(function(x){x.classList.remove("active");});
+      a.classList.add("active");
+    });
+  });
+  document.querySelectorAll("[data-add-dish]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(typeof window.addItem==="function") window.addItem(b.getAttribute("data-add-dish"));
+    });
+  });
+  function syncGallery(){
+    try{
+      if(typeof window.hamoraGetMenu!=="function") return;
+      window.hamoraGetMenu().forEach(function(sec){
+        sec.items.forEach(function(it){
+          if(!it.img) return;
+          document.querySelectorAll('[data-dish="'+it.n+'"]').forEach(function(el){
+            el.style.backgroundImage='linear-gradient(rgba(14,43,76,.45),rgba(14,43,76,.72)),url("'+it.img+'")';
+          });
+        });
+      });
+    }catch(e){}
+  }
+  syncGallery();
+  setTimeout(syncGallery,1500);
+  setTimeout(syncGallery,4000);
+  setTimeout(syncGallery,9000);
+})();
+</script>
 </body>
 </html>
