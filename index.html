@@ -261,8 +261,63 @@ section.menu-cat,#menu section{margin-top:26px;scroll-margin-top:140px}
  .sn-food{height:170px!important}
  .hero-in{padding:84px 24px 96px!important}
 }
-</style></head>
+</style>
+<style id="rizzo-style">
+:root{--navy:#0b2a4a;--blue:#14507e;--gold:#c9a227;--ink:#14181d;--mut:#6b7280;--line:#e5e7eb}
+body{background:#fff!important;color:var(--ink)!important}
+.site-header,.mobile-nav,.hero,.preview,.band,.branches,.gallery,.about,.appbar{display:none!important}
+.menu-sec{background:#fff!important;padding-top:8px!important}
+.menu-sec .wrap{max-width:1100px}
+.menu-sec .sec-head{display:none}
+.rz-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:14px 16px 10px;max-width:1100px;margin:0 auto}
+.rz-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rz-brand{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap;font-weight:800;color:var(--ink)}
+.rz-back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.rz-caps{display:flex;gap:10px;align-items:center}
+.rz-cap{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:14px;white-space:nowrap;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.rz-cap .rz-off{color:var(--blue)}
+.rz-cap .rz-sep{color:#cbd5e1;margin:0 8px;font-weight:400}
+.searchbar{top:74px!important;background:rgba(255,255,255,.97)!important;padding:10px 0 6px!important}
+.searchbar input{border:1px solid var(--line)!important;border-radius:999px!important;padding:15px 20px!important;font-size:16px!important;background:#fff!important}
+.cats{display:flex;flex-wrap:nowrap!important;gap:10px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.catbtn{flex:0 0 auto;border:1px solid transparent;background:#eef1f5;color:var(--ink);border-radius:12px;padding:12px 20px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.catbtn.active{background:#fff;border:1.5px solid #111}
+.sec-title{margin:26px 0 14px}
+.sec-title h2{font-size:28px!important;font-weight:800;color:var(--ink)!important;background:none!important;border:none!important;padding:0!important;white-space:normal!important}
+.sec-title .rule{display:none}
+.grid{display:grid!important;grid-template-columns:1fr 1fr;gap:26px 18px}
+@media(min-width:721px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex!important;flex-direction:column;background:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.card-imgwrap{position:relative;width:100%!important;height:auto!important;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center}
+.card-imgwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-imgwrap .rz-tile{width:100%;height:100%;object-fit:cover;position:static}
+.card-text{padding:12px 2px 0!important}
+.card-text h3{font-size:19px!important;font-weight:700;color:var(--ink)!important;margin:0 0 4px}
+.card-text p{color:var(--mut)!important;font-size:14.5px!important;margin:0 0 6px;line-height:1.45}
+.meta{margin:4px 0}
+.pill-cal{background:#eef1f5!important;color:#374151!important;border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600}
+.card-actions{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 0!important}
+.price-line{font-size:20px!important;font-weight:800;color:var(--ink)!important}
+.addbtn{background:var(--navy)!important;color:#fff!important;border:none;border-radius:999px;padding:9px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.offers-sec .sec-title h2{font-size:26px!important}
+.site-footer{background:#fff!important;color:var(--mut)!important;border-top:1px solid var(--line)}
+</style>
+</head>
 <body id="top">
+
+<div class="rz-head">
+  <div class="rz-row">
+    <div class="rz-caps">
+      <button class="rz-cap" id="rzOffers"><span class="rz-off" data-i18n="offers">🎁 العروض</span><span class="rz-sep">|</span><span data-i18n="signin">تسجيل</span></button>
+      <button class="rz-cap" id="rzLang">EN 🌐</button>
+    </div>
+    <div class="rz-brand"><span id="rzName">هامورا لاند</span><button class="rz-back" id="rzBack" aria-label="رجوع">›</button></div>
+  </div>
+</div>
 <h1 class="sr-only">هامورا لاند — مطعم بحري</h1>
 
 <header class="site-header" id="siteHeader">
@@ -897,6 +952,61 @@ renderCats();renderOffers();renderMenu();loadOnline();
   setTimeout(syncGallery,4000);
   setTimeout(syncGallery,9000);
 })();
+</script>
+
+<script id="rizzo-i18n">
+const RZ_CAT_EN={"platter":"Fisherman's Platter","mains":"Main Dishes","steam":"Steamed Seafood","tajin":"Tagines","sauces":"Sauces","starters":"Appetizers","salads":"Salads","rice":"Rice","sides":"Side Dishes","pasta":"Pasta","fried":"Fried Dishes","soups":"Soups","desserts":"Desserts","drinks":"Drinks & Juices"};
+const RZ_EN={"صحن الصياد":"Fisherman's Platter","صحن الصياد (صغير)":"Fisherman's Platter (Small)","هامور مقلي كبير":"Large Fried Hamour","هامور مقلي":"Fried Hamour","سيباس":"Sea Bass","سمك فيليه مشوي":"Grilled Fish Fillet","كنعد":"Kingfish","سلمون":"Salmon","جمبري مشوي":"Grilled Shrimp","كراب فرنسي":"French Crab","شعور":"Shaour Fish","استاكوزا فرنسية":"French Lobster","دجاج مشوي":"Grilled Chicken","سبريم":"Sea Bream","جمبري":"Shrimp","استاكوزا":"Lobster","محار":"Mussels","كراب":"Crab","سمك":"Fish","مكس":"Mixed Seafood","جمبري كريمة":"Cream Shrimp","جمبري سوتيه":"Sauteed Shrimp","جمبري كاري":"Curry Shrimp","جمبري ثري تشيز":"Three Cheese Shrimp","صوص الترتار":"Tartar Sauce","صوص كوكتيل":"Cocktail Sauce","صوص حمر":"Tamarind Sauce","صوص هامورا":"Hamora Sauce","متبل":"Mutabbal","حمص":"Hummus","مكس هامورا":"Hamora Mix","بابا غنوج":"Baba Ghanoush","سلطة سي فود":"Seafood Salad","سلطة سيزر":"Caesar Salad","سلطة جرجير":"Arugula Salad","تبولة":"Tabbouleh","سلطة كينوا":"Quinoa Salad","أرز صيادية":"Sayadiya Rice","أرز أبيض":"White Rice","أرز مكس":"Mixed Rice","بطاطس ودجز":"Potato Wedges","بطاطس مقلية":"French Fries","باستا شريمب":"Shrimp Pasta","جمبري مقلي":"Fried Shrimp","أصابع سمك":"Fish Fingers","ديناميت شريمب":"Dynamite Shrimp","شوربة هامورا":"Hamora Soup","شوربة سي فود":"Seafood Soup","أم علي":"Om Ali","أرز بلبن":"Rice Pudding","مشروب غازي":"Soft Drink","باربيكان":"Barbican","مياه معدنية":"Mineral Water","عصير مانجو":"Mango Juice","عصير برتقال":"Orange Juice"};
+const RZ_DESC_EN={"تشكيلة من خيرات البحر في صحن واحد لعشاق المذاق البحري":"A selection of seafood treasures on one platter","السعر 86 - 98 ريال حسب الحجم":"Price 86-98 SAR depending on size"};
+let RZ_LANG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("hamora_lang")||"ar";
+const RZ_T={ar:{offers:"🎁 العروض",signin:"تسجيل",search:"بحث",add:"+ إضافة",options:"خيارات",kcal:"سعرة",today:"سعر اليوم",cart:"عرض السلة",sar:"ريال",nooffers:"لا توجد عروض حاليًا",added:"أُضيف: "},en:{offers:"🎁 Offers",signin:"Sign in",search:"Search",add:"+ Add",options:"Options",kcal:"kcal",today:"Today's price",cart:"View cart",sar:"SAR",nooffers:"No offers right now",added:"Added: "}};
+function rzName(it){return RZ_LANG==="en"?(RZ_EN[it.n]||it.n):it.n}
+function rzSub(it){if(RZ_LANG==="en")return it.d?(RZ_DESC_EN[it.d]||it.d):it.n;return it.d||(RZ_EN[it.n]||"")}
+function renderCats(){
+  $("cats").innerHTML=MENU.map(s=>`<button class="catbtn" data-cat="${s.id}">${RZ_LANG==="en"?(RZ_CAT_EN[s.id]||s.name):s.name+" "+(RZ_CAT_EN[s.id]||"")}</button>`).join("");
+  document.querySelectorAll(".catbtn").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".catbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+    document.getElementById("sec-"+b.dataset.cat)?.scrollIntoView({behavior:"smooth"});
+  });
+}
+function cardHTML(it){
+  const q=qtyOf(it.n),t=RZ_T[RZ_LANG];
+  const price=it.p===null?`<div class="price-line">${t.today}</div>`:`<div class="price-line">${Number(it.p).toFixed(2)} ${t.sar}</div>`;
+  const cal=it.c?`<span class="pill pill-cal">🔥 ${it.c} ${t.kcal}</span>`:"";
+  let action;
+  if(q){action=`<div class="qty"><button data-dec="${it.n}">−</button><b>${q}</b><button data-add="${it.n}">+</button></div>`}
+  else if(it.sauce){action=`<button class="addbtn" data-add="${it.n}">${t.options}</button>`}
+  else{action=`<button class="addbtn" data-add="${it.n}">${t.add}</button>`}
+  const imgBox=`<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+  const sub=rzSub(it);
+  return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${rzName(it)}</h3>${sub?`<p>${sub}</p>`:""}<div class="meta">${cal}</div></div><div class="card-actions">${price}${action}</div></article>`;
+}
+function renderMenu(){
+  $("menu").innerHTML=MENU.map(s=>`<section id="sec-${s.id}"><div class="sec-title"><h2>${RZ_LANG==="en"?(RZ_CAT_EN[s.id]||s.name):s.name+" "+(RZ_CAT_EN[s.id]||"")}</h2></div><div class="grid">${s.items.map(cardHTML).join("")}</div></section>`).join("");
+  bindAdds(); updateCartBar();
+}
+const rzOrigCartBar=updateCartBar;
+updateCartBar=function(){rzOrigCartBar();const{total,count,hasToday}=cartTotals();const t=RZ_T[RZ_LANG];$("openCart").textContent=`${t.cart} (${count}) — ${total} ${t.sar}${hasToday?" + "+t.today:""}`};
+function rzApply(){
+  document.documentElement.lang=RZ_LANG;
+  document.documentElement.dir=RZ_LANG==="en"?"ltr":"rtl";
+  document.getElementById("rzName").textContent=RZ_LANG==="en"?"Hamora Land":"هامورا لاند";
+  document.getElementById("rzLang").textContent=RZ_LANG==="en"?"AR 🌐":"EN 🌐";
+  document.querySelector('[data-i18n="offers"]').textContent=RZ_T[RZ_LANG].offers;
+  document.querySelector('[data-i18n="signin"]').textContent=RZ_T[RZ_LANG].signin;
+  $("search").placeholder=RZ_T[RZ_LANG].search;
+  localStorage.setItem("hamora_lang",RZ_LANG);
+  renderCats();renderMenu();const c=$("cats");c.scrollLeft=RZ_LANG==="ar"?c.scrollWidth:0;
+}
+document.getElementById("rzLang").onclick=()=>{RZ_LANG=RZ_LANG==="en"?"ar":"en";rzApply()};
+document.getElementById("rzBack").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("rzOffers").onclick=e=>{
+  const list=OFFERS.filter(o=>o&&o.title);
+  if(list.length){document.getElementById("offersSec").scrollIntoView({behavior:"smooth"})}
+  else if(e.target.closest('[data-i18n="signin"]')){document.getElementById("adminOverlay").classList.add("open")}
+  else{toast(RZ_T[RZ_LANG].nooffers)}
+};
+rzApply();
 </script>
 </body>
 </html>
