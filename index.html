@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>هامورا لاند | HAMORA LAND — مطعم بحري</title>
-<meta name="description" content="منيو مطعم هامورا لاند — مطعم بحري. أسماك طازجة، أطباق رئيسية، طواجن، سلطات ومشروبات. اطلب عبر واتساب 0566695303">
+<meta name="description" content="منيو مطعم هامورا لاند — مطعم بحري. أسماك طازجة، أطباق رئيسية، طواجن، سلطات ومشروبات. للاستفسار 0566695303">
 <meta name="theme-color" content="#0e2b4c">
 <link rel="manifest" href="manifest.json?v=3">
 <link rel="icon" href="assets/icon-512.png?v=3">
@@ -173,8 +173,6 @@ section.menu-cat,#menu section{margin-top:26px;scroll-margin-top:140px}
 .wave{display:block;width:100%;height:34px;margin-top:18px}
 
 /* ---- cart bar / bottom actions / appbar (kept) ---- */
-.cartbar{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);width:min(94vw,560px);z-index:50}
-.cartbar button{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(180deg,#d63434,var(--red));color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .bottom-actions{position:fixed;bottom:0;inset-inline:0;z-index:55;background:rgba(23,26,11,.97);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center}
 .bottom-actions a{flex:1;max-width:270px;text-align:center;border-radius:999px;padding:12px 10px;font-weight:900;font-size:15px}
 .bottom-wa{background:#0a7a3d;color:#fff}
@@ -208,7 +206,6 @@ section.menu-cat,#menu section{margin-top:26px;scroll-margin-top:140px}
 .closebtn{background:transparent;border:1.5px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:700}
 .empty{text-align:center;color:var(--muted);padding:22px 0;font-size:14.5px}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#fff;color:#123;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:95;display:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}
-#sendOrder{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:96!important;min-height:54px!important}
 
 /* ---- admin (kept, dark sheet) ---- */
 .admin-note{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:12px}
@@ -358,32 +355,32 @@ body{background:#fff!important;color:var(--ink)!important}
   <img class="hero-logo" src="assets/logo.png?v=3" alt="شعار هامورا لاند">
   <span class="hero-badge">مطعم بحري • أسماك طازجة</span>
   <h1>من أعماق البحر<br><span>إلى مائدتك</span></h1>
-  <p class="hero-sub">هامورا لاند — أسماك طازجة، أطباق بالبخار، طواجن، مشوي ومقلي. اختر من المنيو واطلب عبر واتساب.</p>
+  <p class="hero-sub">هامورا لاند — أسماك طازجة، أطباق بالبخار، طواجن، مشوي ومقلي. تصفح المنيو واكتشف أطباقنا.</p>
   <div class="hero-actions">
     <a class="btn btn-gold" href="#menuSec">تفقد القائمة</a>
     <a class="hero-link" href="#about">من نحن ←</a>
     <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
   </div>
-  <div class="hero-phone">للطلب والاستفسار: <a href="tel:+966566695303">0566 695 303</a></div>
+  <div class="hero-phone">للاستفسار: <a href="tel:+966566695303">0566 695 303</a></div>
   <svg class="hero-waves" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#f5c518" stroke-width="1.4"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#c1272d" stroke-width="1" opacity=".7"/></svg>
 </section>
 
 <section class="preview" id="preview">
   <div class="wrap">
-    <div class="sec-head"><h2>قائمة الطعام</h2><p>أطباقنا الأكثر طلبًا — اضغط + للإضافة إلى سلتك مباشرة</p></div>
+    <div class="sec-head"><h2>قائمة الطعام</h2><p>أطباقنا الأكثر طلبًا</p></div>
     <div class="preview-track">
-      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>صحن الصياد</h3><div class="pv-cat">صحن الصياد</div></div><div class="pv-row"><span class="pv-price">176 ريال</span><button class="pv-add" data-add-dish="صحن الصياد" aria-label="أضف صحن الصياد">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>هامور مقلي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">98 ريال</span><button class="pv-add" data-add-dish="هامور مقلي" aria-label="أضف هامور مقلي">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>جمبري مشوي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">79 ريال</span><button class="pv-add" data-add-dish="جمبري مشوي" aria-label="أضف جمبري مشوي">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🦞</div><h3>استاكوزا فرنسية</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">162 ريال</span><button class="pv-add" data-add-dish="استاكوزا فرنسية" aria-label="أضف استاكوزا فرنسية">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🍤</div><h3>ديناميت شريمب</h3><div class="pv-cat">أطباق مقلية</div></div><div class="pv-row"><span class="pv-price">54 ريال</span><button class="pv-add" data-add-dish="ديناميت شريمب" aria-label="أضف ديناميت شريمب">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🍤</div><h3>جمبري مقلي</h3><div class="pv-cat">أطباق مقلية</div></div><div class="pv-row"><span class="pv-price">69 ريال</span><button class="pv-add" data-add-dish="جمبري مقلي" aria-label="أضف جمبري مقلي">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🍲</div><h3>شوربة هامورا</h3><div class="pv-cat">الشوربة</div></div><div class="pv-row"><span class="pv-price">28 ريال</span><button class="pv-add" data-add-dish="شوربة هامورا" aria-label="أضف شوربة هامورا">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🍝</div><h3>باستا شريمب</h3><div class="pv-cat">باستا</div></div><div class="pv-row"><span class="pv-price">56 ريال</span><button class="pv-add" data-add-dish="باستا شريمب" aria-label="أضف باستا شريمب">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>سيباس</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">86 ريال</span><button class="pv-add" data-add-dish="سيباس" aria-label="أضف سيباس">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>مكس</h3><div class="pv-cat">مذاق البحر بالبخار</div></div><div class="pv-row"><span class="pv-price">176 ريال</span><button class="pv-add" data-add-dish="مكس" aria-label="أضف مكس">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🍲</div><h3>جمبري كريمة</h3><div class="pv-cat">طواجن</div></div><div class="pv-row"><span class="pv-price">69 ريال</span><button class="pv-add" data-add-dish="جمبري كريمة" aria-label="أضف جمبري كريمة">+</button></div></article>
-      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>سمك فيليه مشوي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">76 ريال</span><button class="pv-add" data-add-dish="سمك فيليه مشوي" aria-label="أضف سمك فيليه مشوي">+</button></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>صحن الصياد</h3><div class="pv-cat">صحن الصياد</div></div><div class="pv-row"><span class="pv-price">176 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>هامور مقلي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">98 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>جمبري مشوي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">79 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦞</div><h3>استاكوزا فرنسية</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">162 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍤</div><h3>ديناميت شريمب</h3><div class="pv-cat">أطباق مقلية</div></div><div class="pv-row"><span class="pv-price">54 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍤</div><h3>جمبري مقلي</h3><div class="pv-cat">أطباق مقلية</div></div><div class="pv-row"><span class="pv-price">69 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍲</div><h3>شوربة هامورا</h3><div class="pv-cat">الشوربة</div></div><div class="pv-row"><span class="pv-price">28 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍝</div><h3>باستا شريمب</h3><div class="pv-cat">باستا</div></div><div class="pv-row"><span class="pv-price">56 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>سيباس</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">86 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🦐</div><h3>مكس</h3><div class="pv-cat">مذاق البحر بالبخار</div></div><div class="pv-row"><span class="pv-price">176 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🍲</div><h3>جمبري كريمة</h3><div class="pv-cat">طواجن</div></div><div class="pv-row"><span class="pv-price">69 ريال</span></div></article>
+      <article class="pv-card"><div><div class="pv-ico">🐟</div><h3>سمك فيليه مشوي</h3><div class="pv-cat">أطباق رئيسية</div></div><div class="pv-row"><span class="pv-price">76 ريال</span></div></article>
     </div>
     <div class="pv-more"><a class="btn btn-gold" href="#menuSec">شاهد القائمة الكاملة</a></div>
   </div>
@@ -391,7 +388,7 @@ body{background:#fff!important;color:var(--ink)!important}
 
 <section class="menu-sec" id="menuSec">
   <div class="wrap">
-    <div class="sec-head"><h2>المنيو الكامل</h2><p>ابحث عن صنفك المفضل واطلب عبر واتساب — الأسعار بالريال السعودي</p></div>
+    <div class="sec-head"><h2>المنيو الكامل</h2><p>ابحث عن صنفك المفضل — الأسعار بالريال السعودي</p></div>
     <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
     <div class="searchbar">
       <input id="search" type="search" placeholder="ابحث عن صنف… مثال: هامور، جمبري، سيباس">
@@ -406,13 +403,12 @@ body{background:#fff!important;color:var(--ink)!important}
 
 <section class="branches" id="branches">
   <div class="wrap">
-    <div class="sec-head"><h2>الفروع</h2><p>تواصل معنا للطلب أو الاستفسار</p></div>
+    <div class="sec-head"><h2>الفروع</h2><p>تواصل معنا للاستفسار</p></div>
     <div class="branch-card">
       <h3>هامورا لاند — مطعم بحري</h3>
-      <p>للطلبات والتوصيل تواصل معنا مباشرة عبر الاتصال أو واتساب، ورسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب.</p>
+      <p>للاستفسار تواصل معنا مباشرة عبر الاتصال.</p>
       <span class="b-phone">0566 695 303</span>
       <div class="branch-btns">
-        <a class="btn btn-gold" href="https://wa.me/966566695303?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%87%D8%A7%D9%85%D9%88%D8%B1%D8%A7%20%D9%84%D8%A7%D9%86%D8%AF" target="_blank" rel="noopener">طلب عبر واتساب</a>
         <a class="btn btn-ghost" href="tel:+966566695303">اتصال بالمطعم</a>
       </div>
     </div>
@@ -421,17 +417,17 @@ body{background:#fff!important;color:var(--ink)!important}
 
 <section class="gallery" id="gallery">
   <div class="wrap">
-    <div class="sec-head"><h2>من أطباقنا</h2><p>أصناف من المنيو بأسعارها الحقيقية — اضغط + للإضافة إلى سلتك</p></div>
+    <div class="sec-head"><h2>من أطباقنا</h2><p>أصناف من المنيو بأسعارها الحقيقية</p></div>
     <div class="gal-grid">
-      <article class="gal-tile" data-dish="صحن الصياد (صغير)"><div><div class="gal-ico">🦐</div><h3>صحن الصياد (صغير)</h3></div><div class="gal-row"><span class="gal-price">97 ريال</span><button class="gal-add" data-add-dish="صحن الصياد (صغير)" aria-label="أضف صحن الصياد الصغير">+</button></div></article>
-      <article class="gal-tile" data-dish="هامور مقلي كبير"><div><div class="gal-ico">🐟</div><h3>هامور مقلي كبير</h3></div><div class="gal-row"><span class="gal-price">166 ريال</span><button class="gal-add" data-add-dish="هامور مقلي كبير" aria-label="أضف هامور مقلي كبير">+</button></div></article>
-      <article class="gal-tile" data-dish="كراب فرنسي"><div><div class="gal-ico">🦀</div><h3>كراب فرنسي</h3></div><div class="gal-row"><span class="gal-price">69 ريال</span><button class="gal-add" data-add-dish="كراب فرنسي" aria-label="أضف كراب فرنسي">+</button></div></article>
-      <article class="gal-tile" data-dish="جمبري سوتيه"><div><div class="gal-ico">🍲</div><h3>جمبري سوتيه</h3></div><div class="gal-row"><span class="gal-price">72 ريال</span><button class="gal-add" data-add-dish="جمبري سوتيه" aria-label="أضف جمبري سوتيه">+</button></div></article>
-      <article class="gal-tile" data-dish="سلطة سي فود"><div><div class="gal-ico">🥗</div><h3>سلطة سي فود</h3></div><div class="gal-row"><span class="gal-price">25 ريال</span><button class="gal-add" data-add-dish="سلطة سي فود" aria-label="أضف سلطة سي فود">+</button></div></article>
-      <article class="gal-tile" data-dish="أرز صيادية"><div><div class="gal-ico">🍚</div><h3>أرز صيادية</h3></div><div class="gal-row"><span class="gal-price">12 ريال</span><button class="gal-add" data-add-dish="أرز صيادية" aria-label="أضف أرز صيادية">+</button></div></article>
-      <article class="gal-tile" data-dish="أم علي"><div><div class="gal-ico">🍮</div><h3>أم علي</h3></div><div class="gal-row"><span class="gal-price">15 ريال</span><button class="gal-add" data-add-dish="أم علي" aria-label="أضف أم علي">+</button></div></article>
-      <article class="gal-tile" data-dish="عصير مانجو"><div><div class="gal-ico">🥭</div><h3>عصير مانجو</h3></div><div class="gal-row"><span class="gal-price">12 ريال</span><button class="gal-add" data-add-dish="عصير مانجو" aria-label="أضف عصير مانجو">+</button></div></article>
-      <article class="gal-tile" data-dish="جمبري"><div><div class="gal-ico">🦐</div><h3>جمبري بالبخار</h3></div><div class="gal-row"><span class="gal-price">76 ريال</span><button class="gal-add" data-add-dish="جمبري" aria-label="أضف جمبري بالبخار">+</button></div></article>
+      <article class="gal-tile" data-dish="صحن الصياد (صغير)"><div><div class="gal-ico">🦐</div><h3>صحن الصياد (صغير)</h3></div><div class="gal-row"><span class="gal-price">97 ريال</span></div></article>
+      <article class="gal-tile" data-dish="هامور مقلي كبير"><div><div class="gal-ico">🐟</div><h3>هامور مقلي كبير</h3></div><div class="gal-row"><span class="gal-price">166 ريال</span></div></article>
+      <article class="gal-tile" data-dish="كراب فرنسي"><div><div class="gal-ico">🦀</div><h3>كراب فرنسي</h3></div><div class="gal-row"><span class="gal-price">69 ريال</span></div></article>
+      <article class="gal-tile" data-dish="جمبري سوتيه"><div><div class="gal-ico">🍲</div><h3>جمبري سوتيه</h3></div><div class="gal-row"><span class="gal-price">72 ريال</span></div></article>
+      <article class="gal-tile" data-dish="سلطة سي فود"><div><div class="gal-ico">🥗</div><h3>سلطة سي فود</h3></div><div class="gal-row"><span class="gal-price">25 ريال</span></div></article>
+      <article class="gal-tile" data-dish="أرز صيادية"><div><div class="gal-ico">🍚</div><h3>أرز صيادية</h3></div><div class="gal-row"><span class="gal-price">12 ريال</span></div></article>
+      <article class="gal-tile" data-dish="أم علي"><div><div class="gal-ico">🍮</div><h3>أم علي</h3></div><div class="gal-row"><span class="gal-price">15 ريال</span></div></article>
+      <article class="gal-tile" data-dish="عصير مانجو"><div><div class="gal-ico">🥭</div><h3>عصير مانجو</h3></div><div class="gal-row"><span class="gal-price">12 ريال</span></div></article>
+      <article class="gal-tile" data-dish="جمبري"><div><div class="gal-ico">🦐</div><h3>جمبري بالبخار</h3></div><div class="gal-row"><span class="gal-price">76 ريال</span></div></article>
     </div>
     <p class="gal-note">بطاقات الأصناف أعلاه من منيو هامورا لاند — وعند إضافة صور للأصناف من لوحة التحكم تظهر صورها الحقيقية هنا وفي المنيو.</p>
   </div>
@@ -440,7 +436,7 @@ body{background:#fff!important;color:var(--ink)!important}
 <section class="about" id="about">
   <div class="wrap">
     <div class="sec-head"><h2>من نحن</h2></div>
-    <p>هامورا لاند مطعم بحري يجمع خيرات البحر في مكان واحد: أسماك طازجة تُقدَّم مقلية ومشوية، وأطباق بالبخار بنكهاتها الخاصة، وطواجن بالكريمة والكاري، وسلطات وأرز وباستا. اختر صنفك من المنيو، وحدّد الصوص الذي يعجبك، واطلب عبر واتساب.</p>
+    <p>هامورا لاند مطعم بحري يجمع خيرات البحر في مكان واحد: أسماك طازجة تُقدَّم مقلية ومشوية، وأطباق بالبخار بنكهاتها الخاصة، وطواجن بالكريمة والكاري، وسلطات وأرز وباستا. تصفح المنيو واختر صنفك المفضل.</p>
     <div class="about-chips"><span>أسماك طازجة</span><span>مشوي ومقلي</span><span>أطباق بالبخار</span><span>طواجن</span><span>صوصات هامورا</span></div>
   </div>
 </section>
@@ -468,58 +464,18 @@ body{background:#fff!important;color:var(--ink)!important}
       <a href="#contact">اتصل بنا</a>
     </nav>
     <div class="f-btns">
-      <a class="btn btn-gold" href="https://wa.me/966566695303?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%87%D8%A7%D9%85%D9%88%D8%B1%D8%A7%20%D9%84%D8%A7%D9%86%D8%AF" target="_blank" rel="noopener">طلب عبر واتساب</a>
       <a class="btn btn-ghost" href="tel:+966566695303">اتصال بالمطعم</a>
       <a class="btn btn-ghost" href="https://maps.app.goo.gl/qnH9L7uEjHDHHSVV7" target="_blank" rel="noopener">الموقع على الخريطة</a>
     </div>
     <div>طريق الأمير سلطان — حي الموظفين، أبها</div>
     <a class="phone" href="tel:+966566695303">0566 695 303</a>
-    <div>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
+    <div>الأسعار بالريال السعودي</div>
     <div>مسببات الحساسية: أسماك، قشريات، حبوب، خردل، حليب، بيض، فول صويا</div>
     <div class="version">منيو سريع — هامورا لاند</div>
     <button class="adminlink" id="openAdmin">لوحة التحكم</button>
     <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#f5c518" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#c1272d" stroke-width="1" opacity=".7"/></svg>
   </div>
 </footer>
-
-<div class="cartbar" id="cartbar" style="display:none"><button id="openCart"></button></div>
-
-<div class="overlay" id="sauceOverlay">
-  <div class="sheet">
-    <h2 id="sauceTitle">اختر الصوص</h2>
-    <div class="sauces" id="sauceList"></div>
-    <div style="display:flex;gap:10px;margin-top:8px">
-      <button class="btn btn-gold" id="sauceConfirm" style="flex:1">أضف للسلة</button>
-      <button class="closebtn" data-close="sauceOverlay">إلغاء</button>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="cartOverlay">
-  <div class="sheet">
-    <h2>سلة الطلبات 🧺</h2>
-    <div id="cartItems"></div>
-    <div class="totals"><span>الإجمالي</span><span id="cartTotal"></span></div>
-    <div class="form">
-      <input id="custName" placeholder="الاسم">
-      <input id="custPhone" inputmode="tel" placeholder="رقم الجوال">
-      <div class="radio">
-        <label id="lblDelivery" class="sel"><input type="radio" name="otype" value="توصيل" checked>🛵 توصيل للموقع</label>
-        <label id="lblPickup"><input type="radio" name="otype" value="استلام من المطعم">🏪 استلام من الفرع</label>
-      </div>
-      <div id="addressField">
-        <label class="flabel" for="custAddr">📍 موقع العميل / تفاصيل العنوان بالتفصيل أو رابط الموقع</label>
-        <textarea id="custAddr" rows="2" placeholder="اكتب الحي، الشارع، رقم المبنى، أو الصق رابط موقعك من خرائط جوجل هنا..."></textarea>
-      </div>
-      <div class="delivery-note" id="deliveryFeeNote">🛵 في حالة التوصيل تُضاف رسوم التوصيل حسب الموقع وتُحسب عند تأكيد الطلب</div>
-      <textarea id="custNotes" rows="2" placeholder="ملاحظات على الطلب (اختياري)"></textarea>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="btn btn-gold" id="sendOrder" style="flex:1">إرسال الطلب واتساب</button>
-      <button class="closebtn" data-close="cartOverlay">متابعة التصفح</button>
-    </div>
-  </div>
-</div>
 
 <div class="overlay" id="adminOverlay">
   <div class="sheet">
@@ -692,7 +648,7 @@ function updateAdminAuthUI(){
 let ALL={};
 function rebuildAll(){ALL={};MENU.forEach(s=>s.items.forEach(it=>ALL[it.n]=it));OFFERS.forEach(o=>{if(o.price!=null&&o.price!=="")ALL[o.title]={n:o.title,d:o.desc||"",p:Number(o.price),offer:true}})}
 rebuildAll();
-let cart={}; try{cart=JSON.parse(localStorage.getItem("hamora_cart")||"{}")}catch(e){}
+let cart={}; try{localStorage.removeItem("hamora_cart")}catch(e){}
 function pruneCart(){Object.keys(cart).forEach(k=>{if(!ALL[k.split("|")[0]])delete cart[k]})}
 pruneCart();
 window.hamoraGetMenu=()=>MENU;
@@ -704,8 +660,8 @@ function qtyOf(n){let q=0;Object.keys(cart).forEach(k=>{if(k===n||k.startsWith(n
 function saveCart(){localStorage.setItem("hamora_cart",JSON.stringify(cart))}
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
 
-function renderOffers(){const sec=$("offersSec"),grid=$("offersGrid");if(!sec||!grid)return;const list=OFFERS.filter(o=>o&&o.title);if(!list.length){sec.style.display="none";grid.innerHTML="";return}sec.style.display="block";grid.innerHTML=list.map(o=>{const img=offerImg(o);const price=(o.price===""||o.price==null)?"":`<div class="offer-price">${Number(o.price)} ريال</div>`;const btn=(o.price===""||o.price==null)?"":`<div class="offer-actions"><button class="addbtn" data-offer-add="${escOffer(o.id)}">+ أضف العرض</button></div>`;return `<article class="offer-card">${img?`<img class="offer-img" src="${escOffer(img)}" alt="${escOffer(o.title)}" loading="lazy" onerror="this.remove()">`:""}<div><h3>${escOffer(o.title)}</h3>${o.desc?`<p>${escOffer(o.desc)}</p>`:""}${price}${btn}</div></article>`}).join("");document.querySelectorAll("[data-offer-add]").forEach(b=>b.onclick=()=>addOffer(b.dataset.offerAdd))}
-function addOffer(id){const o=OFFERS.find(x=>x.id===id);if(!o||o.price==null)return;rebuildAll();cart[o.title]=(cart[o.title]||0)+1;saveCart();renderOffers();renderMenu();toast("أُضيف العرض: "+o.title)}
+function renderOffers(){const sec=$("offersSec"),grid=$("offersGrid");if(!sec||!grid)return;const list=OFFERS.filter(o=>o&&o.title);if(!list.length){sec.style.display="none";grid.innerHTML="";return}sec.style.display="block";grid.innerHTML=list.map(o=>{const img=offerImg(o);const price=(o.price===""||o.price==null)?"":`<div class="offer-price">${Number(o.price)} ريال</div>`;const btn="";return `<article class="offer-card">${img?`<img class="offer-img" src="${escOffer(img)}" alt="${escOffer(o.title)}" loading="lazy" onerror="this.remove()">`:""}<div><h3>${escOffer(o.title)}</h3>${o.desc?`<p>${escOffer(o.desc)}</p>`:""}${price}${btn}</div></article>`}).join("");}
+function addOffer(id){}
 function renderCats(){
   $("cats").innerHTML=MENU.map(s=>`<button class="catbtn" data-cat="${s.id}">${s.name}</button>`).join("");
   document.querySelectorAll(".catbtn").forEach(b=>b.onclick=()=>{
@@ -718,12 +674,9 @@ function cardHTML(it){
   const price=it.p===null?`<div class="price-line">سعر اليوم</div>`:`<div class="price-line">${it.p} ريال</div>`;
   const cal=it.c?`<span class="pill pill-cal">${it.c} سعرة</span>`:"";
   const hot=it.hot?`<span class="pill" style="background:#c0392b;color:#fff">الأكثر طلبًا ⭐</span>`:"";
-  let action;
-  if(q){action=`<div class="qty"><button data-dec="${it.n}">−</button><b>${q}</b><button data-add="${it.n}">+</button></div>`}
-  else if(it.sauce){action=`<button class="addbtn" data-add="${it.n}">خيارات</button>`}
-  else{action=`<button class="addbtn" data-add="${it.n}">+ إضافة</button>`}
+  let action="";
   const imgBox=`<div class="card-imgwrap"><span>🔥</span>${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
-  return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:""}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}${action}${it.sauce?`<div class="sauce-note">اختر الصوص</div>`:""}</div></article>`;
+  return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:""}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}${action}</div></article>`;
 }
 function renderMenu(){
   $("menu").innerHTML=MENU.map(s=>`<section id="sec-${s.id}"><div class="sec-title"><h2>${s.name}</h2><div class="rule"></div></div>${s.note?`<p class="sec-note">${s.note}</p>`:""}<div class="grid">${s.items.map(cardHTML).join("")}</div></section>`).join("");
@@ -734,28 +687,10 @@ function bindAdds(){
   document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>decItem(b.dataset.dec));
 }
 let pendingItem=null,pendingSauce=null;
-function addItem(n){
-  const it=ALL[n];
-  if(it.sauce){pendingItem=n;openSauce(it.sauce);return}
-  cart[keyOf(n)]=(cart[keyOf(n)]||0)+1;saveCart();renderMenu();toast("أُضيف: "+n);
-}
-function decItem(n){
-  const keys=Object.keys(cart).filter(k=>k===n||k.startsWith(n+"|"));
-  if(!keys.length)return;
-  const k=keys[keys.length-1];cart[k]--;if(cart[k]<=0)delete cart[k];
-  saveCart();renderMenu();
-}
-function openSauce(kind){
-  const list=kind==="bags"?SAUCES_BAGS:SAUCES_TAJIN;pendingSauce=list[0];
-  $("sauceTitle").textContent="اختر صوص: "+pendingItem;
-  $("sauceList").innerHTML=list.map((s,i)=>`<button data-sauce="${s}" class="${i===0?"sel":""}">${s}</button>`).join("");
-  document.querySelectorAll("[data-sauce]").forEach(b=>b.onclick=()=>{pendingSauce=b.dataset.sauce;document.querySelectorAll("[data-sauce]").forEach(x=>x.classList.toggle("sel",x===b))});
-  $("sauceOverlay").classList.add("open");
-}
-$("sauceConfirm").onclick=()=>{
-  const k=keyOf(pendingItem,pendingSauce);cart[k]=(cart[k]||0)+1;saveCart();
-  $("sauceOverlay").classList.remove("open");renderMenu();toast("أُضيف: "+pendingItem+" ("+pendingSauce+")");
-};
+function addItem(n){}
+function decItem(n){}
+function openSauce(kind){}
+
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
 
@@ -764,49 +699,7 @@ function cartTotals(){
   Object.entries(cart).forEach(([k,q])=>{const it=ALL[k.split("|")[0]];count+=q;if(it.p===null)hasToday=true;else total+=it.p*q});
   return{total,count,hasToday};
 }
-function updateCartBar(){
-  const{total,count,hasToday}=cartTotals();
-  $("cartbar").style.display=count?"block":"none";
-  $("openCart").textContent=`عرض السلة (${count}) — ${total} ريال${hasToday?" + سعر اليوم":""}`;
-}
-function renderCart(){
-  const keys=Object.keys(cart);
-  if(!keys.length){$("cartItems").innerHTML=`<div class="empty">السلة فارغة — اختر أصنافك من المنيو 🔥</div>`;$("cartTotal").textContent="0 ريال";return}
-  $("cartItems").innerHTML=keys.map(k=>{
-    const[name,sauce]=k.split("|");const it=ALL[name];const q=cart[k];
-    const line=it.p===null?"سعر اليوم":money(it.p*q);
-    return `<div class="citem"><div><b>${name}</b> × ${q}${sauce?`<div class="sub">الصوص: ${sauce}</div>`:""}<div class="sub">${it.p===null?"يُؤكَّد السعر عند الطلب":it.p+" ريال للقطعة"}</div></div><div style="text-align:left"><b>${line}</b><div class="qty" style="margin-top:6px"><button data-cdec="${k}">−</button><button data-cadd="${k}">+</button></div></div></div>`;
-  }).join("");
-  document.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=()=>{cart[b.dataset.cadd]++;saveCart();renderCart();renderMenu()});
-  document.querySelectorAll("[data-cdec]").forEach(b=>b.onclick=()=>{const k=b.dataset.cdec;cart[k]--;if(cart[k]<=0)delete cart[k];saveCart();renderCart();renderMenu()});
-  const{total,hasToday}=cartTotals();
-  $("cartTotal").textContent=total+" ريال"+(hasToday?" + سعر اليوم":"");
-}
-$("openCart").onclick=()=>{renderCart();$("cartOverlay").classList.add("open")};
-document.querySelectorAll('input[name="otype"]').forEach(r=>r.onchange=()=>{
-  const d=r.value==="توصيل";$("addressField").style.display=d?"block":"none";$("deliveryFeeNote").style.display=d?"block":"none";
-  $("lblDelivery").classList.toggle("sel",d);$("lblPickup").classList.toggle("sel",!d);
-});
-$("sendOrder").onclick=()=>{
-  const keys=Object.keys(cart);
-  if(!keys.length){toast("السلة فارغة");return}
-  const name=$("custName").value.trim(),phone=$("custPhone").value.trim();
-  const type=document.querySelector('input[name="otype"]:checked').value;
-  const addr=$("custAddr").value.trim(),notes=$("custNotes").value.trim();
-  if(type==="توصيل"&&!addr){toast("يرجى كتابة أو إرسال موقعك بالتفصيل لتوصيل الطلب.");$("custAddr").focus();return}
-  const{total,hasToday}=cartTotals();
-  let msg="السلام عليكم، طلب جديد من موقع هامورا لاند 🔥\n\n";
-  keys.forEach(k=>{const[n,sauce]=k.split("|");const it=ALL[n];msg+=`• ${n}${sauce?" ("+sauce+")":""} × ${cart[k]} — ${it.p===null?"سعر اليوم":(it.p*cart[k])+" ريال"}\n`});
-  msg+=`\nالإجمالي: ${total} ريال${hasToday?" + سعر اليوم (يُؤكَّد عند الطلب)":""}`;
-  if(type==="توصيل")msg+="\n🛵 رسوم التوصيل: تُضاف حسب الموقع وتُحسب عند تأكيد الطلب";
-  msg+=`\n\nنوع الطلب: ${type}`;
-  if(name)msg+=`\nالاسم: ${name}`;
-  if(phone)msg+=`\nالجوال: ${phone}`;
-  if(type==="توصيل")msg+=`\n📍 موقع العميل / العنوان: ${addr}`;
-  if(notes)msg+=`\nملاحظات: ${notes}`;
-  try{window.shahinoRecordOrder&&window.shahinoRecordOrder()}catch(e){}
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
-};
+function updateCartBar(){}
 $("search").addEventListener("input",e=>{
   const q=e.target.value.trim();let any=false;
   document.querySelectorAll(".card").forEach(c=>{
@@ -926,7 +819,7 @@ renderCats();renderOffers();renderMenu();loadOnline();
 <!-- shahino-visitor-order-counters -->
 
 <script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-hamora-land',ordersKey='shahino-apps-2026-hamora-land-orders',c=false;function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-hamora-land').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('admin-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}}).catch(function(){});function refreshOrders(){fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value);else setNum('admin-oc-num',0)}).catch(function(){setNum('admin-oc-num',0)})}refreshOrders();setInterval(refreshOrders,5000);var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
-<nav class="appbar" style="background:#0e2b4c!important"><a href="#top" class="on"><span class="ic">⌂</span>الرئيسية</a><a href="#menu"><span class="ic">☰</span>المنيو</a><button onclick="document.getElementById('openCart').click()"><span class="ic">🛒</span>السلة</button><a href="https://wa.me/966566695303" target="_blank" rel="noopener"><span class="ic">✆</span>اطلب</a></nav>
+<nav class="appbar" style="background:#0e2b4c!important"><a href="#top" class="on"><span class="ic">⌂</span>الرئيسية</a><a href="#menu"><span class="ic">☰</span>المنيو</a><a href="#location"><span class="ic">📍</span>الموقع</a><a href="tel:+966566695303"><span class="ic">✆</span>اتصال</a></nav>
 
 <script>
 /* Header solid on scroll, mobile nav, preview/gallery add-to-cart, gallery image sync */
@@ -945,11 +838,6 @@ renderCats();renderOffers();renderMenu();loadOnline();
     a.addEventListener("click",function(){
       mainNav.querySelectorAll("a").forEach(function(x){x.classList.remove("active");});
       a.classList.add("active");
-    });
-  });
-  document.querySelectorAll("[data-add-dish]").forEach(function(b){
-    b.addEventListener("click",function(){
-      if(typeof window.addItem==="function") window.addItem(b.getAttribute("data-add-dish"));
     });
   });
   function syncGallery(){
@@ -991,10 +879,7 @@ function cardHTML(it){
   const q=qtyOf(it.n),t=RZ_T[RZ_LANG];
   const price=it.p===null?`<div class="price-line">${t.today}</div>`:`<div class="price-line">${Number(it.p).toFixed(2)} ${t.sar}</div>`;
   const cal=it.c?`<span class="pill pill-cal">🔥 ${it.c} ${t.kcal}</span>`:"";
-  let action;
-  if(q){action=`<div class="qty"><button data-dec="${it.n}">−</button><b>${q}</b><button data-add="${it.n}">+</button></div>`}
-  else if(it.sauce){action=`<button class="addbtn" data-add="${it.n}">${t.options}</button>`}
-  else{action=`<button class="addbtn" data-add="${it.n}">${t.add}</button>`}
+  let action="";
   const imgBox=`<div class="card-imgwrap"><img class="rz-tile" src="assets/logo.png" alt="">${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
   const sub=rzSub(it);
   return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${rzName(it)}</h3>${sub?`<p>${sub}</p>`:""}<div class="meta">${cal}</div></div><div class="card-actions">${price}${action}</div></article>`;
@@ -1003,8 +888,7 @@ function renderMenu(){
   $("menu").innerHTML=MENU.map(s=>`<section id="sec-${s.id}"><div class="sec-title"><h2>${RZ_LANG==="en"?(RZ_CAT_EN[s.id]||s.name):s.name+" "+(RZ_CAT_EN[s.id]||"")}</h2></div><div class="grid">${s.items.map(cardHTML).join("")}</div></section>`).join("");
   bindAdds(); updateCartBar();
 }
-const rzOrigCartBar=updateCartBar;
-updateCartBar=function(){rzOrigCartBar();const{total,count,hasToday}=cartTotals();const t=RZ_T[RZ_LANG];$("openCart").textContent=`${t.cart} (${count}) — ${total} ${t.sar}${hasToday?" + "+t.today:""}`};
+updateCartBar=function(){};
 function rzApply(){
   document.documentElement.lang=RZ_LANG;
   document.documentElement.dir=RZ_LANG==="en"?"ltr":"rtl";
