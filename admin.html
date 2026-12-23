@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.json?v=3">
+<link rel="manifest" href="admin-manifest.json">
 <link rel="icon" href="assets/icon-512.png?v=3">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
 <style>
@@ -824,7 +824,7 @@ $("adminImport").addEventListener("change",e=>{
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="inline-block"});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}};
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")r.update()})}).catch(()=>{})}
 renderCats();renderOffers();renderMenu();loadOnline();
 </script>
 <!-- shahino-visitor-order-counters -->
