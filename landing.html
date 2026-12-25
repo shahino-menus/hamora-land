@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>هامورا لاند | Hamora Land — أبها</title>
 <meta name="description" content="هامورا لاند — مطعم في أبها، طريق الأمير سلطان، حي الموظفين. تصفح المنيو وموقعنا على الخريطة.">
+<meta name="theme-color" content="#0e2b4c">
+<link rel="manifest" href="manifest.json?v=4">
 <link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,5 +48,6 @@ footer a{color:#d9c9a3;text-decoration:none;font-weight:700}
 <script>
 (function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-hamora-landing',c=false;try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-hamora-landing').then(function(r){return r.json()}).then(function(){try{localStorage.setItem(K,'1')}catch(e){}}).catch(function(){});})();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
 </body>
 </html>

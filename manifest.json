@@ -1,7 +1,7 @@
 {
   "name": "هامورا لاند",
   "short_name": "هامورا لاند",
-  "start_url": ".",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0e2b4c",
   "theme_color": "#0e2b4c",
@@ -18,5 +18,9 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./",
+  "scope": "./",
+  "dir": "rtl",
+  "lang": "ar"
 }
